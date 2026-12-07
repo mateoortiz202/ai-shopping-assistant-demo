@@ -25,11 +25,14 @@ const PORT = Number(process.env.PORT) || 3000;
 const NOMBRE_IA = process.env.IA || "simulado";
 
 const MAX_MENSAJES_MODELO = 20; // historial máximo que se envía al modelo (controla costo)
+const MAX_PRODUCTOS = 6;          // productos recomendados por respuesta (el prompt usa 3 por defecto)
 const MAX_LARGO = 1000;         // caracteres máximos por mensaje de la clienta
 
 // ---------- Carga inicial ----------
 const catalogo = JSON.parse(fs.readFileSync(path.join(here, "catalogo.json"), "utf8"));
 const idsValidos = new Set(catalogo.productos.map((p) => p.id));
+// Kit -> productos que incluye (para no recomendar lo mismo dos veces)
+const contenidoKits = new Map(catalogo.productos.filter((p) => p.incluye).map((p) => [p.id, p.incluye]));
 const SYSTEM = construirSystem(catalogo);          // instrucciones + catálogo
 const proveedor = await cargarProveedor(NOMBRE_IA); // módulo con responder()
 
@@ -42,9 +45,14 @@ const FAQ = catalogo.faq.map((f) => ({ pregunta: f.pregunta, respuesta: catalogo
 // Nunca se confía ciegamente en el modelo: se fuerzan los tipos y se
 // descartan ids de productos que no existan en el catálogo.
 function normalizar(datos) {
+  let productos = [...new Set(Array.isArray(datos?.productos) ? datos.productos : [])].filter((id) => idsValidos.has(id));
+  // Si recomendó un kit, se quitan los productos que ese kit ya trae
+  const enKits = new Set(productos.flatMap((id) => contenidoKits.get(id) || []));
+  productos = productos.filter((id) => !enKits.has(id));
   return {
-    respuesta: String(datos?.respuesta ?? "").slice(0, 2000),
-    productos: [...new Set(Array.isArray(datos?.productos) ? datos.productos : [])].filter((id) => idsValidos.has(id)).slice(0, 3),
+    // Por si el modelo escribe códigos internos ("Sérum (SER-01)"), se borran del texto
+    respuesta: String(datos?.respuesta ?? "").replace(/ ?\(?\b[A-Z]{3}-\d{2}\b\)?/g, "").slice(0, 2000),
+    productos: productos.slice(0, MAX_PRODUCTOS),
     escalar_a_humano: Boolean(datos?.escalar_a_humano),
   };
 }

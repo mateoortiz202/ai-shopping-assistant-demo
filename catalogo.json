@@ -349,6 +349,12 @@
         "Crema Hidratante Oil-Free",
         "Protector Solar Toque Seco FPS 50+"
       ],
+      "incluye": [
+        "LIM-01",
+        "SER-02",
+        "HID-01",
+        "SOL-01"
+      ],
       "forma": "kit",
       "color": "#5fbfa2"
     },
@@ -369,6 +375,12 @@
         "Sérum Ácido Hialurónico",
         "Crema Reparadora Ceramidas",
         "Protector Solar con Color FPS 50"
+      ],
+      "incluye": [
+        "LIM-02",
+        "SER-03",
+        "HID-02",
+        "SOL-02"
       ],
       "forma": "kit",
       "color": "#f4a7c3"
