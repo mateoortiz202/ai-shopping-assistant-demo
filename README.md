@@ -13,6 +13,7 @@ El modelo de IA es **intercambiable**.
 ```
 server.mjs            Backend HTTP: rutas, FAQ, validación de entrada y salida
 sesiones.mjs          Historial de cada conversación guardado en el servidor
+limites.mjs           Límite de mensajes a la IA por visitante (IP) y por día
 prompt.mjs            Instrucciones, reglas de seguridad y formato de respuesta
 catalogo.json         Datos del negocio: para otro cliente solo se cambia esto
 proveedores/
@@ -35,10 +36,14 @@ pruebas/
 - `POST /api/chat` con `{ sesion?, mensaje }` responde con IA. Con `{ sesion?, faq: n }` responde la pregunta frecuente n sin IA.
 - Ambas devuelven `{ sesion, respuesta, productos, escalar_a_humano, origen }`.
 
+## Límites (protegen la cuota del plan gratis)
+Cada visitante puede enviar `LIMITE_IA_HORA` mensajes por hora a la IA (por defecto 10), y la demo completa `LIMITE_IA_DIA` por día (por defecto 300). Las preguntas frecuentes no cuentan. Al publicar detrás de un proxy (Render, Railway) define `TRUST_PROXY=1` para que se use la IP real del visitante.
+
 ## Correr
 ```bash
 npm install
 cp .env.example .env    # IA=groq + GROQ_API_KEY, por ejemplo
 npm start               # http://localhost:3000
-node pruebas/ataques.mjs   # con el servidor corriendo
+# Batería de ataques: pon LIMITE_IA_HORA=100 en .env, reinicia el servidor y en otra terminal:
+node pruebas/ataques.mjs
 ```

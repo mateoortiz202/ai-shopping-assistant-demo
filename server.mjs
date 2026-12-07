@@ -5,6 +5,7 @@
 //   GET  /api/catalogo   -> datos de la tienda para pintar la página
 //   POST /api/chat       -> { sesion?, mensaje } -> respuesta de la IA
 //                           { sesion?, faq: n }  -> respuesta fija, SIN IA
+//   Los mensajes a la IA tienen límite por visitante y por día (limites.mjs).
 //
 // El servidor NO depende de ningún modelo concreto: usa el proveedor
 // indicado en la variable IA (claude | groq | ollama | simulado).
@@ -16,6 +17,7 @@ import { fileURLToPath } from "node:url";
 import { construirSystem, SCHEMA } from "./prompt.mjs";
 import { cargarProveedor } from "./proveedores/index.mjs";
 import { obtenerSesion, sesionLlena } from "./sesiones.mjs";
+import { ipDe, consumirMensajeIA } from "./limites.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(here, "public");
@@ -48,7 +50,7 @@ function normalizar(datos) {
 }
 
 // ---------- Chat ----------
-async function atenderChat(body) {
+async function atenderChat(body, ip) {
   const sesion = obtenerSesion(body?.sesion);
   const base = { sesion: sesion.id };
 
@@ -68,6 +70,10 @@ async function atenderChat(body) {
   const mensaje = typeof body?.mensaje === "string" ? body.mensaje.trim().slice(0, MAX_LARGO) : "";
   if (!mensaje) throw Object.assign(new Error("Mensaje vacío"), { status: 400 });
   if (sesion.ocupada) throw Object.assign(new Error("Espera la respuesta anterior"), { status: 429 });
+
+  // Límite de mensajes a la IA por visitante y global (ver limites.mjs)
+  const bloqueo = consumirMensajeIA(ip);
+  if (bloqueo) return { ...base, respuesta: bloqueo, productos: [], escalar_a_humano: true, origen: "limite" };
 
   sesion.ocupada = true;
   sesion.historial.push({ role: "user", content: mensaje });
@@ -129,7 +135,7 @@ const server = http.createServer(async (req, res) => {
       });
     }
     if (req.method === "POST" && req.url === "/api/chat") {
-      return enviarJSON(res, 200, await atenderChat(await leerJSON(req)));
+      return enviarJSON(res, 200, await atenderChat(await leerJSON(req), ipDe(req)));
     }
     if (req.method === "GET") return servirEstatico(req, res);
     enviarJSON(res, 404, { error: "No encontrado" });

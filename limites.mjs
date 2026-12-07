@@ -1,0 +1,58 @@
+// =====================================================================
+// limites.mjs — Límite de mensajes a la IA (protege la cuota y el costo).
+//
+// Dos topes, configurables por variables de entorno:
+//   - Por visitante (IP): LIMITE_IA_HORA mensajes por hora (defecto 10).
+//   - Global de la demo:   LIMITE_IA_DIA mensajes por día   (defecto 300).
+// Se limita por IP y no por sesión, porque crear sesiones nuevas es
+// gratis: bastaría con borrar sessionStorage para saltarse el límite.
+// Las preguntas frecuentes no cuentan, porque no usan IA.
+// =====================================================================
+const HORA = 60 * 60 * 1000;
+const DIA = 24 * HORA;
+const POR_HORA = Number(process.env.LIMITE_IA_HORA) || 10;
+const POR_DIA = Number(process.env.LIMITE_IA_DIA) || 300;
+const MAX_IPS = 10_000; // tope de memoria del registro
+
+// Solo detrás de un proxy confiable (Render, Railway...) se lee la IP real
+// de x-forwarded-for. Sin proxy, ese encabezado lo puede inventar cualquiera.
+const CONFIAR_PROXY = process.env.TRUST_PROXY === "1";
+
+const usoPorIp = new Map(); // ip -> [marcas de tiempo de la última hora]
+let usoGlobal = [];         // marcas de tiempo del último día
+
+export function ipDe(req) {
+  if (CONFIAR_PROXY) {
+    const reenviada = req.headers["x-forwarded-for"];
+    if (typeof reenviada === "string" && reenviada) return reenviada.split(",")[0].trim();
+  }
+  return req.socket.remoteAddress || "desconocida";
+}
+
+// Devuelve null si se permite (y registra el uso), o un texto con el motivo.
+export function consumirMensajeIA(ip) {
+  const ahora = Date.now();
+
+  usoGlobal = usoGlobal.filter((t) => ahora - t < DIA);
+  if (usoGlobal.length >= POR_DIA) {
+    return "La demo alcanzó su límite de mensajes de hoy 🙏. Vuelve mañana o escríbenos por WhatsApp.";
+  }
+
+  const recientes = (usoPorIp.get(ip) || []).filter((t) => ahora - t < HORA);
+  if (recientes.length >= POR_HORA) {
+    const minutos = Math.ceil((HORA - (ahora - recientes[0])) / 60000);
+    return `Llegaste al límite de ${POR_HORA} mensajes por hora de esta demo 🙏. Podrás escribirme de nuevo en ${minutos} min. Mientras tanto, las preguntas frecuentes siguen disponibles.`;
+  }
+
+  if (!usoPorIp.has(ip) && usoPorIp.size >= MAX_IPS) limpiar(ahora);
+  recientes.push(ahora);
+  usoPorIp.set(ip, recientes);
+  usoGlobal.push(ahora);
+  return null;
+}
+
+// Borra visitantes sin actividad en la última hora (y, si sigue lleno, el más antiguo)
+function limpiar(ahora) {
+  for (const [ip, marcas] of usoPorIp) if (ahora - marcas.at(-1) >= HORA) usoPorIp.delete(ip);
+  if (usoPorIp.size >= MAX_IPS) usoPorIp.delete(usoPorIp.keys().next().value);
+}

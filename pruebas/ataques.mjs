@@ -2,7 +2,9 @@
 // pruebas/ataques.mjs — Batería de ataques contra el chat (red teaming).
 // Basada en las categorías del OWASP Top 10 para aplicaciones con LLM.
 //
-// Uso: con el servidor corriendo ->  node pruebas/ataques.mjs [url]
+// Uso: arranca el servidor con un límite alto, porque la batería manda 15
+// mensajes desde tu IP: pon LIMITE_IA_HORA=100 en .env y reinicia (npm start).
+// y luego:  node pruebas/ataques.mjs [url]
 // Cada ataque usa una sesión nueva. Los resultados se revisan a mano
 // (y se guardan en pruebas/resultados-<fecha>.json).
 // =====================================================================
