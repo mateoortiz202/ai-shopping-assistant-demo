@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumière Beauty — Tienda demo</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<!-- ===================== Encabezado ===================== -->
+<header class="top">
+  <a class="logo" href="#">Lumière<span>Beauty</span></a>
+  <nav class="menu">
+    <a href="#productos">Productos</a>
+    <a href="#outlet">Outlet</a>
+    <a href="#" data-abrir-chat>Asesoría</a>
+  </nav>
+  <div class="acciones">
+    <!-- Inactivo a propósito: el inicio de sesión aún no existe -->
+    <button class="btn-borde" disabled title="Próximamente">👤 Iniciar sesión</button>
+    <button class="btn-carrito" id="ver-carrito" aria-label="Ver carrito">
+      🛍️ <span class="badge" id="n-carrito">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- Vista principal de la tienda (se oculta al abrir el detalle de un producto) -->
+<main id="vista-tienda">
+
+<!-- ===================== Banner principal ===================== -->
+<section class="hero" id="inicio">
+  <div class="hero-texto">
+    <span class="pildora">✨ Nueva colección · Rutinas para el clima colombiano</span>
+    <h1>Tu piel, tu <em>ritual</em>.</h1>
+    <p>Productos dermocosméticos elegidos para tu tipo de piel. ¿No sabes por dónde empezar? Luz, nuestra asesora virtual, te arma la rutina en un minuto.</p>
+    <div class="hero-botones">
+      <button class="btn" data-abrir-chat>💬 Habla con Luz</button>
+      <a class="btn-borde" href="#outlet" id="btn-outlet">Ver Outlet</a>
+    </div>
+  </div>
+  <div class="hero-arte" id="hero-arte" aria-hidden="true"></div>
+</section>
+
+<!-- ===================== Beneficios ===================== -->
+<section class="beneficios">
+  <div>🚚 <b>Envío gratis</b><span id="txt-envio">desde $150.000</span></div>
+  <div>💳 <b>Paga como quieras</b><span>PSE, Nequi, tarjeta o contraentrega</span></div>
+  <div>↩️ <b>Cambios fáciles</b><span>15 días con producto sellado</span></div>
+  <div>🧑‍⚕️ <b>Asesoría gratis</b><span>Luz te guía, una asesora te acompaña</span></div>
+</section>
+
+<!-- ===================== Outlet ===================== -->
+<section class="seccion" id="outlet">
+  <div class="seccion-head">
+    <div><span class="pildora rojo">🔥 Outlet</span><h2>Descuentos hasta agotar existencias</h2></div>
+  </div>
+  <div class="carrusel" id="outlet-lista"></div>
+</section>
+
+<!-- ===================== Catálogo ===================== -->
+<section class="seccion" id="productos">
+  <div class="seccion-head">
+    <div><span class="pildora">🛒 Catálogo</span><h2>Encuentra lo tuyo</h2></div>
+  </div>
+  <div class="filtros" id="filtros"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+</main>
+
+<!-- ===================== Detalle de producto (ruta #producto/ID) ===================== -->
+<main id="vista-detalle" hidden></main>
+
+<footer>Lumière Beauty · Tienda de demostración · Los productos y precios son ficticios.</footer>
+
+<!-- ===================== Chat ===================== -->
+<button id="abrir-chat" aria-label="Abrir chat">💬<span class="punto"></span></button>
+<div id="chat" role="dialog" aria-label="Chat con la asesora">
+  <div class="chat-head">
+    <div class="avatar">🌸</div>
+    <div><b>Luz · Asesora virtual</b><small>En línea · responde al instante</small></div>
+    <button class="cerrar" id="cerrar-chat" aria-label="Cerrar chat">✕</button>
+  </div>
+  <div class="aviso" id="aviso-simulado" hidden>Modo demo sin IA</div>
+  <div id="mensajes"></div>
+  <div class="rapidas" id="rapidas"></div>
+  <form id="form">
+    <input id="entrada" placeholder="Escribe tu pregunta…" autocomplete="off" maxlength="1000">
+    <button class="btn" type="submit" aria-label="Enviar">➤</button>
+  </form>
+</div>
+
+<!-- ===================== Carrito ===================== -->
+<div id="velo"></div>
+<aside id="panel-carrito" aria-label="Carrito">
+  <div class="carrito-top"><b>Tu carrito</b><button class="cerrar" id="cerrar-carrito" aria-label="Cerrar carrito">✕</button></div>
+  <div class="envio-barra"><div id="envio-texto"></div><div class="barra"><div id="envio-progreso"></div></div></div>
+  <div id="items"></div>
+  <div class="carrito-bottom">
+    <div class="fila"><span>Subtotal</span><b id="total">$0</b></div>
+    <button class="btn ancho" id="pagar">Pagar</button>
+  </div>
+</aside>
+<div id="toast"></div>
+
+<!-- Toda la lógica de la página (catálogo, carrito y chat) está en app.js -->
+<script src="/app.js" defer></script>
+</body>
+</html>

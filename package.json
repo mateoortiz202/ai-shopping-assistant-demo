@@ -1,0 +1,13 @@
+{
+  "name": "demo-chat-belleza",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Demo: tienda de belleza con asesora virtual (IA intercambiable)",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  }
+}

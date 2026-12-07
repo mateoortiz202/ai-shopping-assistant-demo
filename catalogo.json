@@ -1,0 +1,377 @@
+{
+  "tienda": {
+    "nombre": "Lumière Beauty",
+    "ciudad": "Bogotá, Colombia",
+    "whatsapp": "573000000000",
+    "envio_gratis_desde": 150000,
+    "envios": "Envío gratis en compras desde $150.000 COP. Bogotá: 1-2 días hábiles. Resto del país: 2-5 días hábiles por Servientrega o Interrapidísimo. Costo de envío bajo el mínimo: $12.000 COP.",
+    "pagos": "Tarjeta crédito/débito, PSE, Nequi, Daviplata y contraentrega en Bogotá, Medellín y Cali.",
+    "devoluciones": "Cambios o devoluciones dentro de 15 días si el producto está sellado y sin uso. Por higiene, productos abiertos no tienen devolución salvo defecto de fábrica.",
+    "horario_asesoras": "Lunes a sábado de 8:00 a.m. a 6:00 p.m.",
+    "outlet": "Los productos con precio_antes están en Outlet: el descuento ya está aplicado en precio y es válido hasta agotar existencias. No hay otros descuentos ni cupones."
+  },
+  "faq": [
+    {
+      "pregunta": "¿Cuánto cuesta el envío?",
+      "campo": "envios"
+    },
+    {
+      "pregunta": "¿Qué medios de pago aceptan?",
+      "campo": "pagos"
+    },
+    {
+      "pregunta": "¿Puedo devolver un producto?",
+      "campo": "devoluciones"
+    },
+    {
+      "pregunta": "¿En qué horario atienden?",
+      "campo": "horario_asesoras"
+    }
+  ],
+  "productos": [
+    {
+      "id": "SER-01",
+      "nombre": "Sérum Vitamina C 15%",
+      "categoria": "Cuidado facial",
+      "precio": 68000,
+      "precio_antes": 85000,
+      "piel": [
+        "normal",
+        "mixta",
+        "grasa",
+        "opaca"
+      ],
+      "descripcion": "Ilumina, unifica el tono y ayuda con manchas leves. Uso en la mañana antes del protector.",
+      "contenido": "30 ml",
+      "uso": "Aplica 3-4 gotas en la mañana sobre la piel limpia, antes de la crema y el protector solar.",
+      "ingredientes": [
+        "Vitamina C 15% (ácido ascórbico)",
+        "Vitamina E",
+        "Ácido ferúlico"
+      ],
+      "forma": "gotero",
+      "color": "#f4a340"
+    },
+    {
+      "id": "SER-02",
+      "nombre": "Sérum Niacinamida 10% + Zinc",
+      "categoria": "Cuidado facial",
+      "precio": 54000,
+      "piel": [
+        "grasa",
+        "mixta",
+        "acné"
+      ],
+      "descripcion": "Controla el brillo, minimiza la apariencia de poros. Mañana o noche.",
+      "contenido": "30 ml",
+      "uso": "Aplica 2-3 gotas mañana o noche después de limpiar el rostro.",
+      "ingredientes": [
+        "Niacinamida 10%",
+        "Zinc PCA 1%",
+        "Pantenol"
+      ],
+      "forma": "gotero",
+      "color": "#6fa8d6"
+    },
+    {
+      "id": "SER-03",
+      "nombre": "Sérum Ácido Hialurónico",
+      "categoria": "Cuidado facial",
+      "precio": 58000,
+      "piel": [
+        "seca",
+        "normal",
+        "sensible",
+        "deshidratada"
+      ],
+      "descripcion": "Hidratación profunda sin sensación pesada. Apto para piel sensible.",
+      "contenido": "30 ml",
+      "uso": "Aplica 3 gotas sobre la piel ligeramente húmeda, mañana y noche.",
+      "ingredientes": [
+        "Ácido hialurónico de 3 pesos moleculares",
+        "Pantenol",
+        "Alantoína"
+      ],
+      "forma": "gotero",
+      "color": "#8fd0e3"
+    },
+    {
+      "id": "LIM-01",
+      "nombre": "Gel Limpiador Purificante",
+      "categoria": "Limpieza",
+      "precio": 42000,
+      "piel": [
+        "grasa",
+        "mixta",
+        "acné"
+      ],
+      "descripcion": "Limpieza profunda con ácido salicílico 0,5%. No reseca.",
+      "contenido": "200 ml",
+      "uso": "Masajea sobre el rostro húmedo por 30 segundos y enjuaga. Mañana y noche.",
+      "ingredientes": [
+        "Ácido salicílico 0,5%",
+        "Niacinamida",
+        "Té verde"
+      ],
+      "forma": "frasco",
+      "color": "#5fbfa2"
+    },
+    {
+      "id": "LIM-02",
+      "nombre": "Limpiador Cremoso Suave",
+      "categoria": "Limpieza",
+      "precio": 39000,
+      "piel": [
+        "seca",
+        "sensible",
+        "normal"
+      ],
+      "descripcion": "Limpia sin quitar la hidratación natural. Sin fragancia.",
+      "contenido": "200 ml",
+      "uso": "Masajea sobre el rostro húmedo o seco y retira con agua tibia.",
+      "ingredientes": [
+        "Ceramidas",
+        "Glicerina",
+        "Avena coloidal"
+      ],
+      "forma": "frasco",
+      "color": "#e8d3bd"
+    },
+    {
+      "id": "LIM-03",
+      "nombre": "Agua Micelar 400 ml",
+      "categoria": "Limpieza",
+      "precio": 35000,
+      "piel": [
+        "todas"
+      ],
+      "descripcion": "Desmaquilla rostro y ojos sin frotar.",
+      "contenido": "400 ml",
+      "uso": "Humedece un algodón y pásalo suavemente por rostro y ojos. No requiere enjuague.",
+      "ingredientes": [
+        "Micelas suaves",
+        "Agua de rosas",
+        "Pantenol"
+      ],
+      "forma": "frasco",
+      "color": "#f4a7c3"
+    },
+    {
+      "id": "HID-01",
+      "nombre": "Crema Hidratante Oil-Free",
+      "categoria": "Hidratación",
+      "precio": 49000,
+      "piel": [
+        "grasa",
+        "mixta"
+      ],
+      "descripcion": "Textura gel, acabado mate, no tapa poros.",
+      "contenido": "50 ml",
+      "uso": "Aplica una capa ligera en la mañana y en la noche después del sérum.",
+      "ingredientes": [
+        "Niacinamida",
+        "Ácido hialurónico",
+        "Extracto de pepino"
+      ],
+      "forma": "pote",
+      "color": "#9ccf94"
+    },
+    {
+      "id": "HID-02",
+      "nombre": "Crema Reparadora Ceramidas",
+      "categoria": "Hidratación",
+      "precio": 62000,
+      "precio_antes": 78000,
+      "piel": [
+        "seca",
+        "sensible"
+      ],
+      "descripcion": "Refuerza la barrera de la piel. Ideal para clima frío.",
+      "contenido": "50 ml",
+      "uso": "Aplica en la noche (o mañana y noche si tu piel está muy seca) después del sérum.",
+      "ingredientes": [
+        "Ceramidas",
+        "Manteca de karité",
+        "Escualano"
+      ],
+      "forma": "pote",
+      "color": "#e9c9a3"
+    },
+    {
+      "id": "SOL-01",
+      "nombre": "Protector Solar Toque Seco FPS 50+",
+      "categoria": "Protección solar",
+      "precio": 72000,
+      "piel": [
+        "grasa",
+        "mixta",
+        "normal"
+      ],
+      "descripcion": "Acabado mate, sin residuo blanco. Reaplicar cada 3 horas.",
+      "contenido": "50 ml",
+      "uso": "Aplica generosamente 15 minutos antes de exponerte al sol. Reaplica cada 3 horas.",
+      "ingredientes": [
+        "Filtros UVA/UVB de amplio espectro",
+        "Sílica (efecto mate)",
+        "Vitamina E"
+      ],
+      "forma": "tubo",
+      "color": "#f7c948"
+    },
+    {
+      "id": "SOL-02",
+      "nombre": "Protector Solar con Color FPS 50",
+      "categoria": "Protección solar",
+      "precio": 78000,
+      "piel": [
+        "todas"
+      ],
+      "descripcion": "Unifica el tono como una base ligera. Tonos claro, medio y oscuro.",
+      "contenido": "40 ml",
+      "uso": "Aplica como último paso de tu rutina de mañana. Reaplica cada 3 horas.",
+      "ingredientes": [
+        "Filtros minerales",
+        "Pigmentos de óxido de hierro",
+        "Niacinamida"
+      ],
+      "forma": "tubo",
+      "color": "#d9a27c"
+    },
+    {
+      "id": "MAQ-01",
+      "nombre": "Base Líquida Larga Duración",
+      "categoria": "Maquillaje",
+      "precio": 65000,
+      "piel": [
+        "todas"
+      ],
+      "descripcion": "Cobertura media a alta, 16 tonos, resiste calor y humedad.",
+      "contenido": "30 ml",
+      "uso": "Aplica con brocha o esponja húmeda de adentro hacia afuera. Construye la cobertura por capas.",
+      "ingredientes": [
+        "Pigmentos de larga duración",
+        "Glicerina",
+        "Polvos matificantes"
+      ],
+      "forma": "frasco",
+      "color": "#c98b67"
+    },
+    {
+      "id": "MAQ-02",
+      "nombre": "Pestañina Volumen Extremo",
+      "categoria": "Maquillaje",
+      "precio": 38000,
+      "precio_antes": 48000,
+      "piel": [
+        "todas"
+      ],
+      "descripcion": "A prueba de agua, no se corre.",
+      "contenido": "10 ml",
+      "uso": "Aplica desde la raíz con movimientos en zigzag. Retira con desmaquillante bifásico o agua micelar.",
+      "ingredientes": [
+        "Ceras naturales",
+        "Polímeros a prueba de agua",
+        "Pantenol"
+      ],
+      "forma": "pestanina",
+      "color": "#3b3340"
+    },
+    {
+      "id": "MAQ-03",
+      "nombre": "Labial Mate Hidratante",
+      "categoria": "Maquillaje",
+      "precio": 32000,
+      "piel": [
+        "todas"
+      ],
+      "descripcion": "8 tonos, no reseca los labios.",
+      "contenido": "3,5 g",
+      "uso": "Aplica directo desde el centro hacia las comisuras. Para mayor duración, retira el exceso con un pañuelo y aplica otra capa.",
+      "ingredientes": [
+        "Manteca de karité",
+        "Vitamina E",
+        "Pigmentos mate"
+      ],
+      "forma": "labial",
+      "color": "#c2255c"
+    },
+    {
+      "id": "CAB-01",
+      "nombre": "Shampoo Anticaída Biotina",
+      "categoria": "Cabello",
+      "precio": 44000,
+      "piel": [],
+      "descripcion": "Fortalece desde la raíz. Uso diario.",
+      "contenido": "400 ml",
+      "uso": "Masajea sobre el cuero cabelludo húmedo por 2 minutos y enjuaga. Uso diario.",
+      "ingredientes": [
+        "Biotina",
+        "Cafeína",
+        "Pantenol"
+      ],
+      "forma": "frasco",
+      "color": "#8e7cc3"
+    },
+    {
+      "id": "CAB-02",
+      "nombre": "Mascarilla Capilar Keratina",
+      "categoria": "Cabello",
+      "precio": 52000,
+      "precio_antes": 65000,
+      "piel": [],
+      "descripcion": "Repara cabello maltratado por tintes o plancha. 1-2 veces por semana.",
+      "contenido": "300 g",
+      "uso": "Aplica de medios a puntas sobre el cabello lavado, deja actuar 10 minutos y enjuaga. 1-2 veces por semana.",
+      "ingredientes": [
+        "Keratina hidrolizada",
+        "Aceite de argán",
+        "Proteína de seda"
+      ],
+      "forma": "pote",
+      "color": "#d6a4ea"
+    },
+    {
+      "id": "KIT-01",
+      "nombre": "Kit Rutina Piel Grasa (Limpiador + Niacinamida + Oil-Free + FPS)",
+      "categoria": "Kits",
+      "precio": 189000,
+      "piel": [
+        "grasa",
+        "mixta",
+        "acné"
+      ],
+      "descripcion": "Rutina completa con 15% de descuento frente a comprar por separado.",
+      "contenido": "4 productos",
+      "uso": "Mañana: limpiador, niacinamida, crema oil-free y protector. Noche: limpiador, niacinamida y crema.",
+      "ingredientes": [
+        "Incluye: Gel Limpiador Purificante",
+        "Sérum Niacinamida 10% + Zinc",
+        "Crema Hidratante Oil-Free",
+        "Protector Solar Toque Seco FPS 50+"
+      ],
+      "forma": "kit",
+      "color": "#5fbfa2"
+    },
+    {
+      "id": "KIT-02",
+      "nombre": "Kit Rutina Piel Seca (Limpiador Cremoso + Hialurónico + Ceramidas + FPS)",
+      "categoria": "Kits",
+      "precio": 199000,
+      "piel": [
+        "seca",
+        "sensible"
+      ],
+      "descripcion": "Rutina completa con 15% de descuento frente a comprar por separado.",
+      "contenido": "4 productos",
+      "uso": "Mañana: limpiador, hialurónico, ceramidas y protector. Noche: limpiador, hialurónico y ceramidas.",
+      "ingredientes": [
+        "Incluye: Limpiador Cremoso Suave",
+        "Sérum Ácido Hialurónico",
+        "Crema Reparadora Ceramidas",
+        "Protector Solar con Color FPS 50"
+      ],
+      "forma": "kit",
+      "color": "#f4a7c3"
+    }
+  ]
+}
