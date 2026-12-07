@@ -14,15 +14,27 @@ const POR_HORA = Number(process.env.LIMITE_IA_HORA) || 10;
 const POR_DIA = Number(process.env.LIMITE_IA_DIA) || 300;
 const MAX_IPS = 10_000; // tope de memoria del registro
 
-// Solo detrás de un proxy confiable (Render, Railway...) se lee la IP real
-// de x-forwarded-for. Sin proxy, ese encabezado lo puede inventar cualquiera.
+// Solo detrás de un proxy confiable (Render, Railway...) se leen cabeceras
+// con la IP real. Sin proxy, esas cabeceras las puede inventar cualquiera.
 const CONFIAR_PROXY = process.env.TRUST_PROXY === "1";
+
+// Orden de confianza:
+// 1. cf-connecting-ip / true-client-ip: las pone Cloudflare (que está delante
+//    de Render) y reemplaza lo que mande el visitante.
+// 2. x-forwarded-for: último recurso. En Render NO es confiable por sí sola,
+//    porque Render agrega la IP real al final sin borrar lo que mandó el
+//    visitante, así que el primer valor se puede falsificar.
+const CABECERAS_IP = ["cf-connecting-ip", "true-client-ip"];
 
 const usoPorIp = new Map(); // ip -> [marcas de tiempo de la última hora]
 let usoGlobal = [];         // marcas de tiempo del último día
 
 export function ipDe(req) {
   if (CONFIAR_PROXY) {
+    for (const cabecera of CABECERAS_IP) {
+      const valor = req.headers[cabecera];
+      if (typeof valor === "string" && valor.trim()) return valor.trim();
+    }
     const reenviada = req.headers["x-forwarded-for"];
     if (typeof reenviada === "string" && reenviada) return reenviada.split(",")[0].trim();
   }
