@@ -88,6 +88,12 @@ async function atenderChat(body, ip) {
     return { ...base, ...datos, origen: "ia" };
   } catch (err) {
     sesion.historial.pop(); // el mensaje sin respuesta no queda en el historial
+    // El proveedor está saturado (cuota por minuto agotada): no es un fallo,
+    // así que se responde con un aviso claro en vez del error genérico.
+    if (err.codigo === "SATURADO") {
+      console.log(`[ia] ${new Date().toISOString()} proveedor saturado: ${err.message}`);
+      return { ...base, respuesta: "Estoy atendiendo muchas consultas en este momento 🙏. Intenta de nuevo en un minuto o escríbenos por WhatsApp.", productos: [], escalar_a_humano: true, origen: "saturado" };
+    }
     throw err;
   } finally {
     sesion.ocupada = false;
@@ -141,8 +147,9 @@ const server = http.createServer(async (req, res) => {
     enviarJSON(res, 404, { error: "No encontrado" });
   } catch (err) {
     if (err.status) return enviarJSON(res, err.status, { error: err.message });
-    console.error(err);
-    // Mensaje amable para la clienta; el detalle queda en la consola.
+    // Una línea legible en los registros (en Render: pestaña Logs).
+    console.error(`[error] ${new Date().toISOString()} ${req.method} ${req.url}: ${err.message}`);
+    // Mensaje amable para la clienta; el detalle queda en los registros.
     enviarJSON(res, 500, { respuesta: "Tuve un problema técnico 😥. Intenta de nuevo o escríbenos por WhatsApp.", productos: [], escalar_a_humano: true });
   }
 });

@@ -9,6 +9,14 @@
 // =====================================================================
 const MODELO = process.env.GROQ_MODELO || "openai/gpt-oss-120b";
 
+// Los modelos GPT-OSS "piensan" antes de responder y eso gasta tokens de la
+// cuota por minuto. Para un chat de tienda basta un razonamiento bajo
+// (en pruebas: ~70 tokens de salida en vez de ~280). Solo aplica a GPT-OSS.
+const RAZONAMIENTO = process.env.GROQ_RAZONAMIENTO || "low";
+const ES_GPT_OSS = MODELO.startsWith("openai/gpt-oss");
+
+const ESPERA_MAXIMA_S = 30; // lo máximo que se espera antes de reintentar
+
 export async function responder({ system, historial }, reintento = false) {
   if (!process.env.GROQ_API_KEY) throw new Error("Falta GROQ_API_KEY (ver .env.example)");
 
@@ -26,18 +34,23 @@ export async function responder({ system, historial }, reintento = false) {
       // (claves) se pide en el prompt; el servidor la valida después.
       response_format: { type: "json_object" },
       temperature: 0.4,
+      ...(ES_GPT_OSS && { reasoning_effort: RAZONAMIENTO }),
     }),
   });
-  // 429 = se superó el límite del plan gratis (≈8.000 tokens/minuto, unos
-  // 3 mensajes por minuto con este catálogo). Se espera lo que indica Groq
-  // y se reintenta una sola vez, si la espera es razonable.
-  if (r.status === 429 && !reintento) {
+
+  // 429 = se superó la cuota del plan gratis (8.000 tokens por minuto, unos
+  // 2-3 mensajes por minuto con este catálogo). Se espera lo que indica
+  // Groq y se reintenta una vez; si sigue saturado, se avisa al servidor
+  // con el código SATURADO para que muestre un mensaje claro a la clienta.
+  if (r.status === 429) {
     const espera = Number(r.headers.get("retry-after")) || 10;
-    if (espera <= 20) {
+    if (!reintento && espera <= ESPERA_MAXIMA_S) {
       await new Promise((ok) => setTimeout(ok, espera * 1000 + 500));
       return responder({ system, historial }, true);
     }
+    throw Object.assign(new Error(`Groq saturado (429), pide esperar ${espera}s`), { codigo: "SATURADO" });
   }
+
   if (!r.ok) {
     const cuerpo = await r.text();
     // El modelo se negó con texto libre y rompió el formato JSON (pasa con
@@ -45,7 +58,7 @@ export async function responder({ system, historial }, reintento = false) {
     if (r.status === 400 && cuerpo.includes("json_validate_failed")) {
       return { respuesta: "Con eso no te puedo ayudar 🙈. ¿Te ayudo a encontrar algún producto?", productos: [], escalar_a_humano: false };
     }
-    throw new Error(`Groq respondió ${r.status}: ${cuerpo}`);
+    throw new Error(`Groq respondió ${r.status}: ${cuerpo.slice(0, 300)}`);
   }
 
   const datos = await r.json();

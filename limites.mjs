@@ -41,17 +41,34 @@ export function ipDe(req) {
   return req.socket.remoteAddress || "desconocida";
 }
 
+// IP recortada para los registros: suficiente para notar abusos sin guardar
+// la dirección completa del visitante (dato personal).
+//   181.52.13.200 -> 181.52.13.x      2800:e2:1a:22::5 -> 2800:e2:1a:x
+export function ipParcial(ip) {
+  const limpia = ip.replace(/^::ffff:/, "");
+  if (limpia.includes(".")) return limpia.split(".").slice(0, 3).join(".") + ".x";
+  if (limpia.includes(":")) return limpia.split(":").slice(0, 3).join(":") + ":x";
+  return "desconocida";
+}
+
+// Una línea en los registros del servidor (en Render: pestaña Logs)
+function registrar(motivo, ip) {
+  console.log(`[límite] ${new Date().toISOString()} visitante ${ipParcial(ip)} bloqueado: ${motivo}`);
+}
+
 // Devuelve null si se permite (y registra el uso), o un texto con el motivo.
 export function consumirMensajeIA(ip) {
   const ahora = Date.now();
 
   usoGlobal = usoGlobal.filter((t) => ahora - t < DIA);
   if (usoGlobal.length >= POR_DIA) {
+    registrar(`tope diario de la demo (${POR_DIA}/día)`, ip);
     return "La demo alcanzó su límite de mensajes de hoy 🙏. Vuelve mañana o escríbenos por WhatsApp.";
   }
 
   const recientes = (usoPorIp.get(ip) || []).filter((t) => ahora - t < HORA);
   if (recientes.length >= POR_HORA) {
+    registrar(`${POR_HORA}/hora por visitante`, ip);
     const minutos = Math.ceil((HORA - (ahora - recientes[0])) / 60000);
     return `Llegaste al límite de ${POR_HORA} mensajes por hora de esta demo 🙏. Podrás escribirme de nuevo en ${minutos} min. Mientras tanto, las preguntas frecuentes siguen disponibles.`;
   }
